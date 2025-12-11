@@ -1,1 +1,4 @@
 .devcontainer/.env-vaadin
+src/main/frontend/generated/
+target/
+.vscode/
