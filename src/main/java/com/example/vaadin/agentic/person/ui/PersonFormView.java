@@ -42,25 +42,40 @@ class PersonFormView extends Main {
 
         // Initialize form fields with sentence case labels
         firstName = new TextField("First name");
+        firstName.setRequiredIndicatorVisible(true);
         firstName.setMaxLength(Person.FIRST_NAME_MAX_LENGTH);
+        firstName.setPlaceholder("Enter first name");
 
         lastName = new TextField("Last name");
+        lastName.setRequiredIndicatorVisible(true);
         lastName.setMaxLength(Person.LAST_NAME_MAX_LENGTH);
+        lastName.setPlaceholder("Enter last name");
 
         email = new EmailField("Email");
+        email.setRequiredIndicatorVisible(true);
         email.setMaxLength(Person.EMAIL_MAX_LENGTH);
+        email.setPlaceholder("name@example.com");
         email.setErrorMessage("Invalid email format");
 
         phone = new TextField("Phone");
+        phone.setRequiredIndicatorVisible(true);
         phone.setMaxLength(Person.PHONE_MAX_LENGTH);
+        phone.setPlaceholder("(XXX) XXX-XXXX");
+        phone.setHelperText("Format: (XXX) XXX-XXXX or XXX-XXX-XXXX");
 
         dateOfBirth = new DatePicker("Date of birth");
+        dateOfBirth.setRequiredIndicatorVisible(true);
+        dateOfBirth.setPlaceholder("MM/DD/YYYY");
 
         occupation = new TextField("Occupation");
         occupation.setMaxLength(Person.OCCUPATION_MAX_LENGTH);
+        occupation.setPlaceholder("Optional");
+        occupation.setHelperText("Person with occupation must be 18 or older");
 
         role = new TextField("Role");
         role.setMaxLength(Person.ROLE_MAX_LENGTH);
+        role.setPlaceholder("Optional");
+        role.setHelperText("Use 'kid' for persons under 18");
 
         important = new Checkbox("Important");
 
