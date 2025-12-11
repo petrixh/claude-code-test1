@@ -1,6 +1,5 @@
 package com.example.vaadin.agentic.person.ui;
 
-import com.example.vaadin.agentic.base.ui.component.ViewToolbar;
 import com.example.vaadin.agentic.person.Person;
 import com.example.vaadin.agentic.person.PersonService;
 import com.vaadin.flow.component.button.Button;
@@ -11,6 +10,7 @@ import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.Menu;
@@ -40,42 +40,27 @@ class PersonFormView extends Main {
     PersonFormView(PersonService personService) {
         this.personService = personService;
 
-        // Initialize form fields
-        firstName = new TextField("First Name");
-        firstName.setRequiredIndicatorVisible(true);
+        // Initialize form fields with sentence case labels
+        firstName = new TextField("First name");
         firstName.setMaxLength(Person.FIRST_NAME_MAX_LENGTH);
-        firstName.setPlaceholder("Enter first name");
 
-        lastName = new TextField("Last Name");
-        lastName.setRequiredIndicatorVisible(true);
+        lastName = new TextField("Last name");
         lastName.setMaxLength(Person.LAST_NAME_MAX_LENGTH);
-        lastName.setPlaceholder("Enter last name");
 
         email = new EmailField("Email");
-        email.setRequiredIndicatorVisible(true);
         email.setMaxLength(Person.EMAIL_MAX_LENGTH);
-        email.setPlaceholder("name@example.com");
         email.setErrorMessage("Invalid email format");
 
         phone = new TextField("Phone");
-        phone.setRequiredIndicatorVisible(true);
         phone.setMaxLength(Person.PHONE_MAX_LENGTH);
-        phone.setPlaceholder("(XXX) XXX-XXXX");
-        phone.setHelperText("Format: (XXX) XXX-XXXX or XXX-XXX-XXXX");
 
-        dateOfBirth = new DatePicker("Date of Birth");
-        dateOfBirth.setRequiredIndicatorVisible(true);
-        dateOfBirth.setPlaceholder("MM/DD/YYYY");
+        dateOfBirth = new DatePicker("Date of birth");
 
         occupation = new TextField("Occupation");
         occupation.setMaxLength(Person.OCCUPATION_MAX_LENGTH);
-        occupation.setPlaceholder("Optional");
-        occupation.setHelperText("Person with occupation must be 18 or older");
 
         role = new TextField("Role");
         role.setMaxLength(Person.ROLE_MAX_LENGTH);
-        role.setPlaceholder("Optional");
-        role.setHelperText("Use 'kid' for persons under 18");
 
         important = new Checkbox("Important");
 
@@ -85,16 +70,23 @@ class PersonFormView extends Main {
 
         cancelBtn = new Button("Cancel", event -> clearForm());
 
-        // Build form layout
+        // Build form layout - single column
         var formLayout = new FormLayout();
-        formLayout.add(firstName, lastName);
-        formLayout.add(email, phone);
-        formLayout.add(dateOfBirth, occupation);
-        formLayout.add(role, important);
+        formLayout.add(firstName);
+        formLayout.add(lastName);
+        formLayout.add(email);
+        formLayout.add(phone);
+        formLayout.add(dateOfBirth);
+        formLayout.add(occupation);
+        formLayout.add(role);
+        formLayout.add(important);
         formLayout.setResponsiveSteps(
-            new FormLayout.ResponsiveStep("0", 1),
-            new FormLayout.ResponsiveStep("30em", 2)
+            new FormLayout.ResponsiveStep("0", 1)
         );
+
+        // Button layout at bottom
+        var buttonLayout = new HorizontalLayout(saveBtn, cancelBtn);
+        buttonLayout.addClassNames(LumoUtility.Gap.SMALL);
 
         // Configure main layout
         setSizeFull();
@@ -106,8 +98,8 @@ class PersonFormView extends Main {
             LumoUtility.Gap.MEDIUM
         );
 
-        add(new ViewToolbar("Person Form", ViewToolbar.group(saveBtn, cancelBtn)));
         add(formLayout);
+        add(buttonLayout);
     }
 
     private void savePerson() {
