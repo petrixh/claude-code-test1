@@ -1,0 +1,10 @@
+services:
+  selenium:
+    image: selenium/standalone-chromium:latest
+    container_name: selenium
+    ports:
+      - "4444:4444"
+    extra_hosts:
+      - "hostmachine:host-gateway" # use http://hostmachinne + port from host... but of course won't work with selenium :D
+    shm_size: 2g  # helps prevent Chrome crashes
+    restart: unless-stopped
