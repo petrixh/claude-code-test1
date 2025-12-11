@@ -1,5 +1,6 @@
 package com.example.vaadin.agentic.person.ui;
 
+import com.example.vaadin.agentic.base.ui.component.ViewToolbar;
 import com.example.vaadin.agentic.person.Person;
 import com.example.vaadin.agentic.person.PersonService;
 import com.vaadin.flow.component.button.Button;
@@ -113,6 +114,7 @@ class PersonFormView extends Main {
             LumoUtility.Gap.MEDIUM
         );
 
+        add(new ViewToolbar("Person Form"));
         add(formLayout);
         add(buttonLayout);
     }
