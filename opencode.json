@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "disabled_providers": ["opencode"],
+  "keybinds": {
+      "session_child_cycle": "f6",
+    "session_child_cycle_reverse": "f5",
+  },
+  "mcp": {
+    "vaadin-remote-mcp": {
+      "type": "remote",
+      "url": "https://mcp.vaadin.com/docs",
+      "enabled": true,
+    }
+  }, 
+}

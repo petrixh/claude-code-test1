@@ -2,3 +2,6 @@
 src/main/frontend/generated/
 target/
 .vscode/
+.settings/
+.classpath
+.project
